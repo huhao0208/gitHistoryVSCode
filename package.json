@@ -2,7 +2,7 @@
     "name": "githistory",
     "displayName": "Git History",
     "description": "View git log, file history, compare branches or commits",
-    "version": "0.6.20",
+    "version": "0.6.21",
     "publisher": "donjayamanne",
     "author": {
         "name": "Don Jayamanne",
@@ -345,6 +345,12 @@
                     "default": true,
                     "scope": "window",
                     "description": "Split show file history when file is active."
+                },
+                "gitHistory.reuseHistoryPanel": {
+                    "type": "boolean",
+                    "default": true,
+                    "scope": "window",
+                    "description": "Reuse a single Git History panel when opening history for another file or repository."
                 },
                 "gitHistory.hideCommitViewExplorer": {
                     "type": "boolean",

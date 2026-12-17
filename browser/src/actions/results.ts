@@ -7,6 +7,7 @@ import { BranchSelection, Branch } from '../types';
 import { post } from '../actions/messagebus';
 
 export const addResults = createAction<Partial<LogEntriesResponse>>(Actions.FETCHED_COMMITS);
+export const fetchedCommitsError = createAction<string>(Actions.FETCHED_COMMITS_ERROR);
 export const updateCommit = createAction<LogEntry>(Actions.FETCHED_COMMIT);
 export const updateCommitInList = createAction<LogEntry>(Actions.UPDATE_COMMIT_IN_LIST);
 export const updateSettings = createAction(Actions.UPDATE_SETTINGS);
@@ -34,21 +35,23 @@ export namespace ResultActions {
                 logEntry,
                 name,
                 value,
-            }).then(x => {
-                switch (name) {
-                    case 'reset_soft':
-                    case 'reset_hard':
-                        dispatch(ResultActions.refresh());
-                        break;
-                    case 'newtag':
-                        break;
-                    case 'newbranch':
-                        dispatch(ResultActions.getBranches());
-                        break;
-                }
+            })
+                .then(x => {
+                    switch (name) {
+                        case 'reset_soft':
+                        case 'reset_hard':
+                            dispatch(ResultActions.refresh());
+                            break;
+                        case 'newtag':
+                            break;
+                        case 'newbranch':
+                            dispatch(ResultActions.getBranches());
+                            break;
+                    }
 
-                dispatch(updateCommitInList(x));
-            });
+                    dispatch(updateCommitInList(x));
+                })
+                .catch(() => dispatch(notifyIsFetchingCommit('')));
         };
     };
     export const actionRef = (logEntry: LogEntry, ref: Ref, name = '') => {
@@ -61,17 +64,19 @@ export namespace ResultActions {
                 ref,
                 name,
                 hash: logEntry.hash.full,
-            }).then(x => {
-                dispatch(ResultActions.getBranches());
-                dispatch(updateCommitInList(x));
+            })
+                .then(x => {
+                    dispatch(ResultActions.getBranches());
+                    dispatch(updateCommitInList(x));
 
-                switch (name) {
-                    case 'checkoutBranch':
-                        // switch to the branch on client side
-                        dispatch(selectBranch(ref.name, BranchSelection.Current));
-                        break;
-                }
-            });
+                    switch (name) {
+                        case 'checkoutBranch':
+                            // switch to the branch on client side
+                            dispatch(selectBranch(ref.name, BranchSelection.Current));
+                            break;
+                    }
+                })
+                .catch(() => dispatch(notifyIsFetchingCommit('')));
         };
     };
     export const actionFile = (logEntry: LogEntry, committedFile: CommittedFile, name = '') => {
@@ -92,9 +97,11 @@ export namespace ResultActions {
 
             post<Avatar[]>('getAvatars', {
                 ...store.settings,
-            }).then(x => {
-                dispatch(fetchedAvatar(x));
-            });
+            })
+                .then(x => {
+                    dispatch(fetchedAvatar(x));
+                })
+                .catch(() => undefined);
         };
     };
     export const closeCommitView = () => {
@@ -189,30 +196,42 @@ function fetchCommits(dispatch: Dispatch<any>, store: RootState, pageIndex?: num
         ...store.settings,
         pageIndex,
         pageSize,
-    }).then(x => {
-        dispatch(addResults(x));
-    });
+    })
+        .then(x => {
+            dispatch(addResults(x));
+        })
+        .catch(error => {
+            dispatch(
+                fetchedCommitsError(error instanceof Error ? error.message : String(error || 'Failed to load commits')),
+            );
+        });
 }
 function fetchCommit(dispatch: Dispatch<any>, store: RootState, hash: string) {
     dispatch(notifyIsFetchingCommit(hash));
     post<LogEntry>('getCommit', {
         ...store.settings,
         hash,
-    }).then(x => {
-        dispatch(updateCommit(x));
-    });
+    })
+        .then(x => {
+            dispatch(updateCommit(x));
+        })
+        .catch(() => dispatch(notifyIsFetchingCommit('')));
 }
 function fetchBranches(dispatch: Dispatch<any>, store: RootState) {
     post<Branch[]>('getBranches', {
         ...store.settings,
-    }).then(x => {
-        dispatch(updateBranchList(x));
-    });
+    })
+        .then(x => {
+            dispatch(updateBranchList(x));
+        })
+        .catch(() => undefined);
 }
 function fetchAuthors(dispatch: Dispatch<any>, store: RootState) {
     post<ActionedUser[]>('getAuthors', {
         ...store.settings,
-    }).then(x => {
-        dispatch(fetchedAuthors(x));
-    });
+    })
+        .then(x => {
+            dispatch(fetchedAuthors(x));
+        })
+        .catch(() => undefined);
 }

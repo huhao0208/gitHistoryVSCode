@@ -12,6 +12,7 @@ import vscode, { IVSCodeSettings } from './vscode';
 export type LogEntriesState = LogEntriesResponse & {
     isLoading: boolean;
     isLoadingCommit?: string;
+    error?: string;
 };
 
 export type BranchesState = { name: string; type: RefType; current: boolean; remote: string; remoteType: number }[];

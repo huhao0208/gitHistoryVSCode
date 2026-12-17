@@ -1,4 +1,4 @@
-import { Uri, Webview } from 'vscode';
+import { Disposable, Uri, Webview } from 'vscode';
 import { IAvatarProvider } from '../adapter/avatar/types';
 import { GitOriginType } from '../adapter/repository/index';
 import { IApplicationShell } from '../application/types';
@@ -13,6 +13,7 @@ import { IWorkspaceService } from '../application/types/workspace';
 export class ApiController {
     private readonly commitViewer: IGitCommitViewDetailsCommandHandler;
     private readonly applicationShell: IApplicationShell;
+    private readonly messageDisposable: Disposable;
     private workspace: IWorkspaceService;
 
     constructor(
@@ -28,7 +29,11 @@ export class ApiController {
 
         this.workspace = this.serviceContainer.get<IWorkspaceService>(IWorkspaceService);
 
-        this.webview.onDidReceiveMessage(this.postMessageParser.bind(this));
+        this.messageDisposable = this.webview.onDidReceiveMessage(this.postMessageParser.bind(this));
+    }
+
+    public dispose() {
+        this.messageDisposable.dispose();
     }
 
     public async getLogEntries(args: any) {
@@ -218,10 +223,11 @@ export class ApiController {
                 payload: result,
             });
         } catch (ex) {
-            this.applicationShell.showErrorMessage((ex as Error).message);
+            const errorMessage = ex instanceof Error ? ex.message : String(ex);
+            this.applicationShell.showErrorMessage(errorMessage);
             this.webview.postMessage({
                 requestId: message.requestId,
-                error: ex,
+                error: errorMessage,
             });
         }
     };

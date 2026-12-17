@@ -79,10 +79,8 @@ export class GitHistoryCommandHandler implements IGitHistoryCommandHandler {
             fileUri = undefined;
         }
 
-        const id = gitServiceFactory.getIndex();
-
         const queryArgs = [
-            `id=${id}`,
+            `root=${encodeURIComponent(gitRoot)}`,
             `file=${fileUri ? encodeURIComponent(fileUri.fsPath.replace(/&/g, '&amp;')) : ''}`,
         ];
 

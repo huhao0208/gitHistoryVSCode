@@ -177,8 +177,7 @@ export type CommitComparison = {
 export const IGitServiceFactory = Symbol.for('IGitServiceFactory');
 
 export interface IGitServiceFactory {
-    getIndex(): number;
-    getService(index: number): IGitService;
+    getServiceByRoot(root: string): Promise<IGitService>;
     repositoryPicker(): Promise<void>;
     createGitService(resource?: Uri | string): Promise<IGitService>;
 }

@@ -34,6 +34,16 @@ export default handleActions<LogEntriesState, any>(
                 selected: undefined,
                 isLoading: false,
                 isLoadingCommit: undefined,
+                error: undefined,
+            };
+        },
+
+        [Actions.FETCHED_COMMITS_ERROR]: (state, action: ReduxActions.Action<string>) => {
+            return {
+                ...state,
+                isLoading: false,
+                isLoadingCommit: undefined,
+                error: action.payload,
             };
         },
 

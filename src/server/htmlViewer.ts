@@ -12,21 +12,27 @@ export class HtmlViewer {
     private readonly disposable: Disposable[] = [];
     private readonly commandManager: ICommandManager;
     private readonly htmlView: Map<string, WebviewPanel>;
+    private readonly controllers: Map<WebviewPanel, ApiController>;
+    private reusablePanel?: { panel: WebviewPanel; controller: ApiController };
     constructor(
         @inject(IServiceContainer) private serviceContainer: IServiceContainer,
         @inject(IGitServiceFactory) private gitServiceFactory: IGitServiceFactory,
         private extensionPath: string,
     ) {
         this.htmlView = new Map<string, WebviewPanel>();
+        this.controllers = new Map<WebviewPanel, ApiController>();
         this.commandManager = serviceContainer.get<ICommandManager>(ICommandManager);
         this.disposable.push(this.commandManager.registerCommand('previewHtml', this.onPreviewHtml));
     }
 
     public dispose() {
+        this.controllers.forEach(controller => controller.dispose());
         this.disposable.forEach(disposable => disposable.dispose());
     }
     private onPreviewHtml = (uri: string, column: ViewColumn, title: string, fileName?: string) => {
-        this.createHtmlView(Uri.parse(uri), column, title, fileName);
+        this.createHtmlView(Uri.parse(uri), column, title, fileName).catch(error => {
+            window.showErrorMessage(error instanceof Error ? error.message : String(error));
+        });
     };
     private async createHtmlView(uri: Uri, column: ViewColumn, title: string, fileName?: string) {
         if (this.htmlView.has(uri.toString())) {
@@ -41,28 +47,62 @@ export class HtmlViewer {
         }
 
         const query = querystring.parse(uri.query.toString().replace(/&amp;/g, '%26'), { decode: false });
-        const id: number = parseInt(query.id!.toString(), 10);
+        const root: string = decodeURIComponent(query.root!.toString());
         const file: string = decodeURIComponent(query.file!.toString());
         const line: number | undefined = query.line ? parseInt(query.line.toString()) : undefined;
 
-        const webviewPanel = window.createWebviewPanel('gitLog', title, column, {
-            enableScripts: true,
-            retainContextWhenHidden: true,
-        });
-        webviewPanel.iconPath = {
-            dark: Uri.file(`${this.extensionPath}/images/icon-dark.svg`),
-            light: Uri.file(`${this.extensionPath}/images/icon-light.svg`),
-        };
+        const gitService = await this.gitServiceFactory.getServiceByRoot(root);
+        const reuseHistoryPanel = workspace.getConfiguration('gitHistory').get<boolean>('reuseHistoryPanel', true);
+
+        let webviewPanel: WebviewPanel;
+        if (reuseHistoryPanel && this.reusablePanel) {
+            webviewPanel = this.reusablePanel.panel;
+            this.reusablePanel.controller.dispose();
+            this.controllers.delete(webviewPanel);
+            for (const [key, panel] of this.htmlView) {
+                if (panel === webviewPanel) {
+                    this.htmlView.delete(key);
+                }
+            }
+            webviewPanel.title = title;
+            webviewPanel.reveal();
+        } else {
+            webviewPanel = window.createWebviewPanel('gitLog', title, column, {
+                enableScripts: true,
+                retainContextWhenHidden: true,
+            });
+            webviewPanel.iconPath = {
+                dark: Uri.file(`${this.extensionPath}/images/icon-dark.svg`),
+                light: Uri.file(`${this.extensionPath}/images/icon-light.svg`),
+            };
+            webviewPanel.onDidDispose(() => {
+                for (const [key, panel] of this.htmlView) {
+                    if (panel === webviewPanel) {
+                        this.htmlView.delete(key);
+                    }
+                }
+                const controller = this.controllers.get(webviewPanel);
+                if (controller) {
+                    controller.dispose();
+                    this.controllers.delete(webviewPanel);
+                }
+                if (this.reusablePanel && this.reusablePanel.panel === webviewPanel) {
+                    this.reusablePanel = undefined;
+                }
+            });
+        }
         this.htmlView.set(uri.toString(), webviewPanel);
 
-        const gitService = this.gitServiceFactory.getService(id);
-        new ApiController(webviewPanel.webview, gitService, this.serviceContainer, this.commandManager);
-
-        webviewPanel.onDidDispose(() => {
-            if (this.htmlView.has(uri.toString())) {
-                this.htmlView.delete(uri.toString());
-            }
-        });
+        const controller = new ApiController(
+            webviewPanel.webview,
+            gitService,
+            this.serviceContainer,
+            this.commandManager,
+        );
+        this.controllers.set(webviewPanel, controller);
+        if (reuseHistoryPanel) {
+            this.reusablePanel = { panel: webviewPanel, controller };
+        }
 
         let branchName = gitService.getCurrentBranch();
         let branchSelection = BranchSelection.Current;
@@ -75,7 +115,7 @@ export class HtmlViewer {
         }
 
         const settings = {
-            id,
+            id: root,
             branchName,
             file,
             line,
