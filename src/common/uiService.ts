@@ -22,7 +22,7 @@ export class UiService implements IUiService {
         itemPickList.push({ label: currentBranch, description: '' });
         itemPickList.push({ label: allBranches, description: '' });
         const modeChoice = await this.application.showQuickPick(itemPickList, {
-            placeHolder: 'Show history for...',
+            placeHolder: '显示历史记录...',
             matchOnDescription: true,
         });
         if (!modeChoice) {

@@ -31,7 +31,7 @@ export class GitCompareCommitCommandHandler implements IGitCompareCommandHandler
     @command('git.commit.compare', IGitCompareCommandHandler)
     public async compare(commit: CommitDetails): Promise<void> {
         if (!this.selectedCommit) {
-            await this.application.showErrorMessage('Please select another file to compare with');
+            await this.application.showErrorMessage('请选择另一个要比较的文件');
             return;
         }
         await this.commandManager.executeCommand('setContext', 'git.commit.compare.compared', true);

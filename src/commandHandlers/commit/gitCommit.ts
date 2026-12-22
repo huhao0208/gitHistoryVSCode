@@ -26,8 +26,8 @@ export class GitCommitCommandHandler implements IGitCommitCommandHandler {
     @command('git.commit.createTag', IGitCommitCommandHandler)
     public async createTagFromCommit(commit: CommitDetails, newTagName?: string) {
         commit = commit ? commit : this.commitViewerFactory.getCommitViewer().selectedCommit;
-        const msg = 'Tag name';
-        const description = 'Please provide a tag name';
+        const msg = '标签名';
+        const description = '请输入标签名';
         newTagName =
             typeof newTagName !== 'string' || newTagName.trim().length === 0
                 ? await this.applicationShell.showInputBox({ placeHolder: msg, prompt: description })
@@ -46,8 +46,8 @@ export class GitCommitCommandHandler implements IGitCommitCommandHandler {
     @command('git.commit.createBranch', IGitCommitCommandHandler)
     public async createBranchFromCommit(commit: CommitDetails, newBranchName?: string) {
         commit = commit ? commit : this.commitViewerFactory.getCommitViewer().selectedCommit;
-        const msg = 'Branch name';
-        const description = 'Please provide a branch name';
+        const msg = '分支名';
+        const description = '请输入分支名';
         newBranchName =
             typeof newBranchName !== 'string' || newBranchName.trim().length === 0
                 ? await this.applicationShell.showInputBox({ placeHolder: msg, prompt: description })

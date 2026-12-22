@@ -27,7 +27,7 @@ export class GitFileHistoryCommandHandler implements IGitFileHistoryCommandHandl
             .get<IGitServiceFactory>(IGitServiceFactory)
             .createGitService(fileCommit.workspaceFolder);
         if (fileCommit.committedFile.status === Status.Deleted) {
-            return this.applicationShell.showErrorMessage('File cannot be viewed as it was deleted').then(() => void 0);
+            return this.applicationShell.showErrorMessage('文件已被删除，无法查看').then(() => void 0);
         }
 
         const tmpFile = await gitService.getCommitFile(fileCommit.logEntry.hash.full, fileCommit.committedFile.uri);
@@ -42,14 +42,10 @@ export class GitFileHistoryCommandHandler implements IGitFileHistoryCommandHandl
             .createGitService(fileCommit.workspaceFolder);
 
         if (fileCommit.committedFile.status === Status.Deleted) {
-            return this.applicationShell
-                .showErrorMessage('File cannot be compared with, as it was deleted')
-                .then(() => void 0);
+            return this.applicationShell.showErrorMessage('文件已被删除，无法与之比较').then(() => void 0);
         }
         if (!(await this.fileSystem.fileExistsAsync(fileCommit.committedFile.uri.path))) {
-            return this.applicationShell
-                .showErrorMessage('Corresponding workspace file does not exist')
-                .then(() => void 0);
+            return this.applicationShell.showErrorMessage('对应的工作区文件不存在').then(() => void 0);
         }
 
         const tmpFile = await gitService.getCommitFile(fileCommit.logEntry.hash.full, fileCommit.committedFile.uri);
@@ -72,14 +68,10 @@ export class GitFileHistoryCommandHandler implements IGitFileHistoryCommandHandl
             .createGitService(fileCommit.workspaceFolder);
 
         if (fileCommit.committedFile.status === Status.Deleted) {
-            return this.applicationShell
-                .showErrorMessage('File cannot be compared with, as it was deleted')
-                .then(() => void 0);
+            return this.applicationShell.showErrorMessage('文件已被删除，无法与之比较').then(() => void 0);
         }
         if (fileCommit.committedFile.status === Status.Added) {
-            return this.applicationShell
-                .showErrorMessage('File cannot be compared with previous, as this is a new file')
-                .then(() => void 0);
+            return this.applicationShell.showErrorMessage('这是新增文件，无法与上一版本比较').then(() => void 0);
         }
 
         const tmpFile = await gitService.getCommitFile(fileCommit.logEntry.hash.full, fileCommit.committedFile.uri);
@@ -107,9 +99,7 @@ export class GitFileHistoryCommandHandler implements IGitFileHistoryCommandHandl
             .createGitService(fileCommit.workspaceFolder);
 
         if (fileCommit.committedFile.status === Status.Added) {
-            return this.applicationShell
-                .showErrorMessage('Previous version of the file cannot be opened, as this is a new file')
-                .then(() => void 0);
+            return this.applicationShell.showErrorMessage('这是新增文件，无法打开其上一版本').then(() => void 0);
         }
 
         const previousCommitHash = await gitService.getPreviousCommitHashForFile(
@@ -131,14 +121,10 @@ export class GitFileHistoryCommandHandler implements IGitFileHistoryCommandHandl
             .createGitService(fileCommit.workspaceFolder);
 
         if (fileCommit.committedFile.status === Status.Deleted) {
-            return this.applicationShell
-                .showErrorMessage('File cannot be compared with, as it was deleted')
-                .then(() => void 0);
+            return this.applicationShell.showErrorMessage('文件已被删除，无法与之比较').then(() => void 0);
         }
         if (fileCommit.committedFile.status === Status.Added) {
-            return this.applicationShell
-                .showErrorMessage('File cannot be compared, as this is a new file')
-                .then(() => void 0);
+            return this.applicationShell.showErrorMessage('这是新增文件，无法比较').then(() => void 0);
         }
 
         const leftFilePromise = gitService.getCommitFile(fileCommit.logEntry.hash.full, fileCommit.committedFile.uri);

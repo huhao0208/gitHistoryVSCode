@@ -60,7 +60,7 @@ export class GitServiceFactory implements IGitServiceFactory {
             canPickMany: false,
             matchOnDescription: false,
             matchOnDetail: true,
-            placeHolder: 'Select a Git Repository',
+            placeHolder: '选择一个 Git 仓库',
         };
         const selectedItem = await app.showQuickPick(pickList, options);
         if (selectedItem) {

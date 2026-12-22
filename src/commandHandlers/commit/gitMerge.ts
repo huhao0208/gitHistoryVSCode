@@ -27,7 +27,7 @@ export class GitMergeCommandHandler implements IGitMergeCommandHandler {
             .filter(value => value.name!.length > 0)
             .map(x => x.name!);
 
-        const branchMsg = `Choose the commit/branch to merge into ${currentBranch}`;
+        const branchMsg = `选择要合并到 ${currentBranch} 的提交/分支`;
         const rev = await this.applicationShell.showQuickPick([commit.logEntry.hash.full, ...commitBranches], {
             placeHolder: branchMsg,
         });
@@ -42,9 +42,9 @@ export class GitMergeCommandHandler implements IGitMergeCommandHandler {
             type = 'branch';
         }
 
-        const msg = `Merge ${type} '${rev}' into ${currentBranch}?`;
+        const msg = `将 ${type} '${rev}' 合并到 ${currentBranch}？`;
         const yesNo = showPrompt
-            ? await this.applicationShell.showQuickPick(['Yes', 'No'], { placeHolder: msg })
+            ? await this.applicationShell.showQuickPick(['是', '否'], { placeHolder: msg })
             : 'Yes';
 
         if (yesNo === undefined || yesNo === 'No') {

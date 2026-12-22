@@ -1,7 +1,7 @@
 {
     "name": "githistory",
     "displayName": "Git History",
-    "description": "View git log, file history, compare branches or commits",
+    "description": "查看 git 日志、文件历史、比较分支或提交",
     "version": "0.6.21",
     "publisher": "donjayamanne",
     "author": {
@@ -36,12 +36,12 @@
             "explorer": [
                 {
                     "id": "commitViewProvider",
-                    "name": "Commits",
+                    "name": "提交",
                     "when": "!config.gitHistory.hideCommitViewExplorer && git.commit.view.show && git.commit.selected"
                 },
                 {
                     "id": "compareCommitViewProvider",
-                    "name": "Compare Commits",
+                    "name": "比较提交",
                     "when": "!config.gitHistory.hideCompareCommitViewExplorer && git.commit.compare.view.show && git.commit.compare.compared"
                 }
             ]
@@ -49,105 +49,105 @@
         "commands": [
             {
                 "command": "git.commit.view.hide",
-                "title": "Hide Commit View Explorer",
+                "title": "隐藏提交视图资源管理器",
                 "category": "Git",
                 "icon": "$(close)"
             },
             {
                 "command": "git.commit.view.show",
-                "title": "Git: Show Commit View Explorer"
+                "title": "Git: 显示提交视图资源管理器"
             },
             {
                 "command": "git.commit.compare.view.hide",
-                "title": "Hide Commit Comparison View Explorer",
+                "title": "隐藏提交比较视图资源管理器",
                 "category": "Git",
                 "icon": "$(close)"
             },
             {
                 "command": "git.commit.compare.view.show",
-                "title": "Git: Show Commit Comparison View Explorer"
+                "title": "Git: 显示提交比较视图资源管理器"
             },
             {
                 "command": "git.viewLineHistory",
-                "title": "Git: View Line History"
+                "title": "Git: 查看行历史"
             },
             {
                 "command": "git.viewHistory",
-                "title": "Git: View History (git log)",
+                "title": "Git: 查看历史 (git log)",
                 "icon": "$(history)"
             },
             {
                 "command": "git.viewFileHistory",
-                "title": "Git: View File History",
+                "title": "Git: 查看文件历史",
                 "icon": "$(history)"
             },
             {
                 "command": "git.commit.ViewChangeLog",
-                "title": "View Change log"
+                "title": "查看变更日志"
             },
             {
                 "command": "git.commit.cherryPick",
-                "title": "Cherrypick into current branch"
+                "title": "Cherry-pick 到当前分支"
             },
             {
                 "command": "git.commit.createBranch",
-                "title": "Create a branch from this commit"
+                "title": "从此提交创建分支"
             },
             {
                 "command": "git.commit.FileEntry.ViewFileContents",
-                "title": "View File Contents"
+                "title": "查看文件内容"
             },
             {
                 "command": "git.commit.FileEntry.CompareAgainstWorkspace",
-                "title": "Compare against workspace version"
+                "title": "与工作区版本比较"
             },
             {
                 "command": "git.commit.FileEntry.CompareAgainstPrevious",
-                "title": "Compare against previous version"
+                "title": "与上一版本比较"
             },
             {
                 "command": "git.commit.FileEntry.selectForComparison",
-                "title": "Select for comparison"
+                "title": "选择用于比较"
             },
             {
                 "command": "git.commit.FileEntry.compare",
-                "title": "Compare against previously selected Commit"
+                "title": "与上次选中的提交比较"
             },
             {
                 "command": "git.commit.compare.file.compare",
-                "title": "Compare"
+                "title": "比较"
             },
             {
                 "command": "git.commit.compare.selectForComparison",
-                "title": "Select for comparison"
+                "title": "选择用于比较"
             },
             {
                 "command": "git.commit.compare",
-                "title": "Compare against previously selected Commit"
+                "title": "与上次选中的提交比较"
             },
             {
                 "command": "git.commit.compare.view.showFilesOnly",
-                "title": "Show files only"
+                "title": "仅显示文件"
             },
             {
                 "command": "git.commit.compare.view.showFolderView",
-                "title": "Show folder view"
+                "title": "显示文件夹视图"
             },
             {
                 "command": "git.commit.merge",
-                "title": "Merge with this commit"
+                "title": "合并到此提交"
             },
             {
                 "command": "git.commit.rebase",
-                "title": "Rebase onto this commit"
+                "title": "变基到此提交"
             },
             {
                 "command": "git.commit.view.showFilesOnly",
-                "title": "Show files only"
+                "title": "仅显示文件"
             },
             {
                 "command": "git.commit.view.showFolderView",
-                "title": "Show folder view"
+                "title": "显示文件夹视图"
             }
         ],
         "keybindings": [
@@ -332,61 +332,61 @@
                     "type": "boolean",
                     "default": false,
                     "scope": "window",
-                    "description": "Always prompt with repository picker when running Git History"
+                    "description": "运行 Git History 时总是提示选择仓库"
                 },
                 "gitHistory.includeRemoteBranches": {
                     "type": "boolean",
                     "default": false,
                     "scope": "resource",
-                    "description": "Include remote branches when opening Git History"
+                    "description": "打开 Git History 时包含远程分支"
                 },
                 "gitHistory.showFileHistorySplit": {
                     "type": "boolean",
                     "default": true,
                     "scope": "window",
-                    "description": "Split show file history when file is active."
+                    "description": "文件处于活动状态时，分屏显示文件历史。"
                 },
                 "gitHistory.reuseHistoryPanel": {
                     "type": "boolean",
                     "default": true,
                     "scope": "window",
-                    "description": "Reuse a single Git History panel when opening history for another file or repository."
+                    "description": "打开其他文件或仓库的历史时，复用同一个 Git History 面板。"
                 },
                 "gitHistory.hideCommitViewExplorer": {
                     "type": "boolean",
                     "default": false,
                     "scope": "window",
-                    "description": "Whether to display the commit explorer view"
+                    "description": "是否显示提交资源管理器视图"
                 },
                 "gitHistory.showEditorTitleMenuBarIcons": {
                     "type": "boolean",
                     "default": true,
                     "scope": "window",
-                    "description": "Whether to display a button in the editor title menu bar"
+                    "description": "是否在编辑器标题菜单栏中显示按钮"
                 },
                 "gitHistory.editorTitleButtonOpenRepo": {
                     "type": "boolean",
                     "default": false,
                     "scope": "window",
-                    "description": "Prefer to open repository (instead of file) when pressing the editor title button"
+                    "description": "点击编辑器标题按钮时优先打开仓库（而非文件）"
                 },
                 "gitHistory.pageSize": {
                     "type": "number",
                     "default": 100,
                     "scope": "window",
-                    "description": "Default number of items to be displayed in Git History Viewer"
+                    "description": "Git History 视图默认显示的条目数量"
                 },
                 "gitHistory.avatarCacheExpiration": {
                     "type": "integer",
                     "default": 60,
                     "scope": "window",
-                    "description": "Avatar image cache expiration (0 = cache disabled)"
+                    "description": "头像图片缓存过期时间（0 = 禁用缓存）"
                 },
                 "gitHistory.sideBySide": {
                     "type": "boolean",
                     "default": false,
                     "scope": "application",
-                    "description": "Show commit details in side-by-side view"
+                    "description": "在并排视图中显示提交详情"
                 },
                 "gitHistory.logLevel": {
                     "type": "string",
@@ -397,7 +397,7 @@
                         "Debug"
                     ],
                     "scope": "window",
-                    "description": "Output log information"
+                    "description": "输出日志信息"
                 },
                 "gitHistory.sourceCodeProviderIntegrationLocation": {
                     "type": "string",
@@ -406,11 +406,11 @@
                         "More Actions"
                     ],
                     "enumDescriptions": [
-                        "Show the 'Git: View History' action on the title of SCM Providers",
-                        "Show the 'Git: View History' action in the 'More Actions...' menu on the title of SCM Providers"
+                        "在 SCM 提供程序的标题上显示「Git: 查看历史」操作",
+                        "在 SCM 提供程序标题的「更多操作...」菜单中显示「Git: 查看历史」操作"
                     ],
                     "default": "Inline",
-                    "description": "Specifies where the 'Git: View History' action appears on the title of SCM Providers."
+                    "description": "指定「Git: 查看历史」操作在 SCM 提供程序标题上的显示位置。"
                 }
             }
         }

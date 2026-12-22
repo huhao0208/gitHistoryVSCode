@@ -113,38 +113,38 @@ class LogView extends React.Component<LogViewProps, LogViewState> {
         switch (name) {
             case 'newtag':
                 this.dialog.showInput(
-                    `Create a new tag on ${entry.hash.short}`,
-                    `<strong>${entry.subject}</strong><br />${entry.author.name} on ${entry.author.date.toISOString()}`,
-                    'Enter tag here',
+                    `在 ${entry.hash.short} 上创建新标签`,
+                    `<strong>${entry.subject}</strong><br />${entry.author.name} 于 ${entry.author.date.toISOString()}`,
+                    '在此输入标签名',
                     DialogType.Info,
                     { entry, name },
                 );
                 break;
             case 'newbranch':
                 this.dialog.showInput(
-                    `Create a branch from ${entry.hash.short}`,
-                    `<strong>${entry.subject}</strong><br />${entry.author.name} on ${entry.author.date.toISOString()}`,
-                    'Enter branch name here',
+                    `从 ${entry.hash.short} 创建新分支`,
+                    `<strong>${entry.subject}</strong><br />${entry.author.name} 于 ${entry.author.date.toISOString()}`,
+                    '在此输入分支名',
                     DialogType.Info,
                     { entry, name },
                 );
                 break;
             case 'reset_soft':
                 this.dialog.showConfirm(
-                    `Soft reset to ${entry.hash.short}?`,
+                    `软重置到 ${entry.hash.short}？`,
                     `<p><strong>${entry.subject}</strong><br />${
                         entry.author.name
-                    } on ${entry.author.date.toISOString()}</p><small>All affected files will be merged and kept in local workspace</small>`,
+                    } 于 ${entry.author.date.toISOString()}</p><small>所有受影响的文件将被合并并保留在本地工作区</small>`,
                     DialogType.Info,
                     { entry, name },
                 );
                 break;
             case 'reset_hard':
                 this.dialog.showConfirm(
-                    `Hard reset commit to ${entry.hash.short}?`,
+                    `硬重置提交到 ${entry.hash.short}？`,
                     `<p><strong>${entry.subject}</strong><br />${
                         entry.author.name
-                    } on ${entry.author.date.toISOString()}</p><div>This is IRREVERSIBLE TO YOUR CURRENT WORKING SET. UNCOMMITTED LOCAL FILES WILL BE REMOVED</div>`,
+                    } 于 ${entry.author.date.toISOString()}</p><div>此操作对当前工作区不可逆。未提交的本地文件将被移除</div>`,
                     DialogType.Warning,
                     { entry, name },
                 );

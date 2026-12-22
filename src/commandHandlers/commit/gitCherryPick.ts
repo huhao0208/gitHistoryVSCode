@@ -23,9 +23,9 @@ export class GitCherryPickCommandHandler implements IGitCherryPickCommandHandler
             .createGitService(commit.workspaceFolder);
         const currentBranch = gitService.getCurrentBranch();
 
-        const msg = `Cherry pick ${commit.logEntry.hash.short} into ${currentBranch}?`;
+        const msg = `将 ${commit.logEntry.hash.short} Cherry-pick 到 ${currentBranch}？`;
         const yesNo = showPrompt
-            ? await this.applicationShell.showQuickPick(['Yes', 'No'], { placeHolder: msg })
+            ? await this.applicationShell.showQuickPick(['是', '否'], { placeHolder: msg })
             : 'Yes';
 
         if (yesNo === undefined || yesNo === 'No') {

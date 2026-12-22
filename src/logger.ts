@@ -21,7 +21,7 @@ export function getLogChannel() {
 export function logError(error: any) {
     getLogChannel().appendLine(`[Error-${getTimeAndms()}] ${error.toString()}`.replace(/(\r\n|\n|\r)/gm, ''));
     getLogChannel().show();
-    vscode.window.showErrorMessage("There was an error, please view details in the 'Git History Log' output window");
+    vscode.window.showErrorMessage('发生错误，请在「Git History Log」输出窗口中查看详情');
 }
 
 export function logInfo(message: string) {

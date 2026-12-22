@@ -76,7 +76,7 @@ export class Header extends React.Component<HeaderProps, HeaderState> {
                 return (
                     <a
                         className="hint--right hint--rounded hint--bounce"
-                        aria-label="Open repository on Github"
+                        aria-label="在 GitHub 上打开仓库"
                         href={selectedBranch.remote.replace(/\.git$/, '') + '/tree/' + encodeURI(selectedBranch.name)}
                     >
                         <GoMarkGithub />
@@ -88,7 +88,7 @@ export class Header extends React.Component<HeaderProps, HeaderState> {
                     return (
                         <a
                             className="hint--right hint--rounded hint--bounce"
-                            aria-label="Open repository on Bitbucket"
+                            aria-label="在 Bitbucket 上打开仓库"
                             href={
                                 'https://bitbucket.org/' + m[1] + '/' + m[2] + '/src/' + encodeURI(selectedBranch.name)
                             }
@@ -121,17 +121,17 @@ export class Header extends React.Component<HeaderProps, HeaderState> {
                     className={'textInput'}
                     type="text"
                     value={this.state.searchText}
-                    placeholder="Enter term and press enter to search"
+                    placeholder="输入关键词后回车搜索"
                     onKeyDown={this.handleKeyDown}
                     onChange={this.handleSearchChange}
                 />
                 <Button bsSize="small" disabled={this.state.isLoading} onClick={this.onSearch}>
-                    {this.state.isLoading ? 'Loading...' : 'Search'}
+                    {this.state.isLoading ? '加载中...' : '搜索'}
                 </Button>
                 <Branch></Branch>
                 <Author></Author>
                 <Button bsSize="small" disabled={this.state.isLoading} onClick={this.onClear}>
-                    Clear
+                    清空
                 </Button>
                 <Button bsSize="small" disabled={this.state.isLoading} onClick={this.onRefresh}>
                     Refresh

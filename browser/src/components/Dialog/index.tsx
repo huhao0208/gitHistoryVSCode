@@ -42,7 +42,7 @@ export default class Dialog extends React.Component<DialogProps, DialogState> {
             type: DialogType.Info,
             value: '',
             title: '',
-            placeholder: 'Please enter a value here',
+            placeholder: '请在此输入内容',
             description: '',
             input: false,
             buttons: DialogButtons.OkCancel,

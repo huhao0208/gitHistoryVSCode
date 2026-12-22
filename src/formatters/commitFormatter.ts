@@ -9,35 +9,35 @@ export class CommitViewFormatter implements ICommitViewFormatter {
         const sb: string[] = [];
 
         if (item.hash && item.hash.full) {
-            sb.push(`sha1 : ${item.hash.full}`);
+            sb.push(`sha1：${item.hash.full}`);
         }
         if (item.author) {
             sb.push(this.formatAuthor(item));
         }
         if (item.author && item.author.date) {
             const authorDate = item.author.date.toLocaleString();
-            sb.push(`Author Date : ${authorDate}`);
+            sb.push(`作者日期：${authorDate}`);
         }
         if (item.committer) {
-            sb.push(`Committer : ${item.committer.name} <${item.committer.email}>`);
+            sb.push(`提交者：${item.committer.name} <${item.committer.email}>`);
         }
         if (item.committer && item.committer.date) {
             const committerDate = item.committer.date.toLocaleString();
-            sb.push(`Commit Date : ${committerDate}`);
+            sb.push(`提交日期：${committerDate}`);
         }
         if (item.subject) {
-            sb.push(`Subject : ${item.subject}`);
+            sb.push(`主题：${item.subject}`);
         }
         if (item.body) {
-            sb.push(`Body : ${item.body}`);
+            sb.push(`正文：${item.body}`);
         }
         if (item.notes) {
-            sb.push(`Notes : ${item.notes}`);
+            sb.push(`备注：${item.notes}`);
         }
 
         return sb.join(EOL);
     }
     public formatAuthor(logEntry: LogEntry): string {
-        return `Author : ${logEntry.author!.name} <${logEntry.author!.email}>`;
+        return `作者：${logEntry.author!.name} <${logEntry.author!.email}>`;
     }
 }

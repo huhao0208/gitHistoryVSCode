@@ -128,7 +128,7 @@ class LogEntryView extends React.Component<ResultListProps, {}> {
                                 <span
                                     onClick={e => copyText(e, this.props.logEntry.hash.full)}
                                     className="btnx hash clipboard hint--top-left hint--rounded hint--bounce"
-                                    aria-label="Copy hash to clipboard"
+                                    aria-label="复制哈希到剪贴板"
                                 >
                                     {this.props.logEntry.hash.short}&nbsp;
                                     <GoClippy></GoClippy>
@@ -137,7 +137,7 @@ class LogEntryView extends React.Component<ResultListProps, {}> {
                                 <span
                                     role="button"
                                     className="btnx hint--top-left hint--rounded hint--bounce"
-                                    aria-label="Soft reset to this commit"
+                                    aria-label="软重置到此提交"
                                 >
                                     <a
                                         role="button"
@@ -151,7 +151,7 @@ class LogEntryView extends React.Component<ResultListProps, {}> {
                                 <span
                                     role="button"
                                     className="btnx hint--top-left hint--rounded hint--bounce"
-                                    aria-label="Hard reset to this commit"
+                                    aria-label="硬重置到此提交"
                                 >
                                     <a
                                         role="button"
@@ -165,7 +165,7 @@ class LogEntryView extends React.Component<ResultListProps, {}> {
                                 <span
                                     role="button"
                                     className="btnx hint--top-left hint--rounded hint--bounce"
-                                    aria-label="Create a new tag"
+                                    aria-label="创建新标签"
                                 >
                                     <a
                                         role="button"
@@ -179,7 +179,7 @@ class LogEntryView extends React.Component<ResultListProps, {}> {
                                 <span
                                     role="button"
                                     className="btnx hint--top-left hint--rounded hint--bounce"
-                                    aria-label="Create a new branch from here"
+                                    aria-label="从此处创建新分支"
                                 >
                                     <a
                                         role="button"
@@ -193,7 +193,7 @@ class LogEntryView extends React.Component<ResultListProps, {}> {
                                 <span
                                     role="button"
                                     className="btnx hint--top-left hint--rounded hint--bounce"
-                                    aria-label="Cherry pick, Compare, etc"
+                                    aria-label="Cherry-pick、比较等"
                                 >
                                     <a
                                         role="button"

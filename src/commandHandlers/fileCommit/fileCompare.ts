@@ -31,7 +31,7 @@ export class GitCompareFileCommitCommandHandler implements IGitCompareFileComman
     @command('git.commit.FileEntry.compare', IGitCompareFileCommandHandler)
     public async compare(nodeOrFileCommit: FileNode | FileCommitDetails): Promise<void> {
         if (!this.selectedCommit) {
-            await this.application.showErrorMessage('Please select another file to compare with');
+            await this.application.showErrorMessage('请选择另一个要比较的文件');
             return;
         }
         const fileCommit = nodeOrFileCommit instanceof FileCommitDetails ? nodeOrFileCommit : nodeOrFileCommit.data!;

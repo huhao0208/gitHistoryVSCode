@@ -92,43 +92,43 @@ export class FileEntry extends React.Component<FileEntryProps> {
                     <span
                         role="button"
                         className="btnx hint--left hint--rounded hint--bounce"
-                        aria-label="View file content"
+                        aria-label="查看文件内容"
                     >
                         <a role="button" onClick={() => this.props.onAction(this.props.committedFile, 'view')}>
-                            <GoEye></GoEye> View
+                            <GoEye></GoEye> 查看
                         </a>
                     </span>
                     <span
                         role="button"
                         className="btnx hint--left hint--rounded hint--bounce"
-                        aria-label="Compare file with current workspace"
+                        aria-label="与当前工作区比较文件"
                     >
                         <a
                             role="button"
                             onClick={() => this.props.onAction(this.props.committedFile, 'compare_workspace')}
                         >
-                            <GoGitCompare></GoGitCompare> Workspace
+                            <GoGitCompare></GoGitCompare> 工作区
                         </a>
                     </span>
                     <span
                         role="button"
                         className="btnx hint--left hint--rounded hint--bounce"
-                        aria-label="Compare file with previous commit"
+                        aria-label="与上一提交比较文件"
                     >
                         <a
                             role="button"
                             onClick={() => this.props.onAction(this.props.committedFile, 'compare_previous')}
                         >
-                            <GoGitCompare></GoGitCompare> Previous
+                            <GoGitCompare></GoGitCompare> 上一版本
                         </a>
                     </span>
                     <span
                         role="button"
                         className="btnx hint--left hint--rounded hint--bounce"
-                        aria-label="View file history"
+                        aria-label="查看文件历史"
                     >
                         <a role="button" onClick={() => this.props.onAction(this.props.committedFile, 'history')}>
-                            <GoHistory></GoHistory> History
+                            <GoHistory></GoHistory> 历史
                         </a>
                     </span>
                 </div>

@@ -23,9 +23,9 @@ export class GitRebaseCommandHandler implements IGitRebaseCommandHandler {
             .createGitService(commit.workspaceFolder);
         const currentBranch = gitService.getCurrentBranch();
 
-        const msg = `Rebase ${currentBranch} onto '${commit.logEntry.hash.short}'?`;
+        const msg = `将 ${currentBranch} 变基到 '${commit.logEntry.hash.short}'？`;
         const yesNo = showPrompt
-            ? await this.applicationShell.showQuickPick(['Yes', 'No'], { placeHolder: msg })
+            ? await this.applicationShell.showQuickPick(['是', '否'], { placeHolder: msg })
             : 'Yes';
 
         if (yesNo === undefined || yesNo === 'No') {

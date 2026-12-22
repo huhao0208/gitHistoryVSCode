@@ -23,7 +23,7 @@ export function Author(props: AuthorProps) {
                 role="button"
                 style={{ fontSize: '130%', marginRight: '0.2em' }}
                 className="btnx hint--right hint--rounded hint--bounce"
-                aria-label="Filter by author"
+                aria-label="按作者筛选"
             >
                 <a role="button" onClick={selectAuthor}>
                     <GoEye></GoEye>

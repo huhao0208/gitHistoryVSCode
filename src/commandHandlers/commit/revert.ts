@@ -22,9 +22,9 @@ export class GitRevertCommandHandler implements IGitRevertCommandHandler {
             .get<IGitServiceFactory>(IGitServiceFactory)
             .createGitService(commit.workspaceFolder);
 
-        const msg = `Are you sure you want to revert this '${commit.logEntry.hash.short}' commit?`;
+        const msg = `确定要还原 '${commit.logEntry.hash.short}' 这个提交吗？`;
         const yesNo = showPrompt
-            ? await this.applicationShell.showQuickPick(['Yes', 'No'], { placeHolder: msg })
+            ? await this.applicationShell.showQuickPick(['是', '否'], { placeHolder: msg })
             : 'Yes';
 
         if (yesNo === undefined || yesNo === 'No') {
